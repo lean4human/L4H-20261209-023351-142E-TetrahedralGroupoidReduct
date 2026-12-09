@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "A tuple with repeated entries is allowed. The four operations may coincide and the equations require neither invertibility nor distinctness.",
+      "clause": "four-operation-identities",
+      "conclusion": "The conjunction is the complete input predicate IsT1Groupoid.",
+      "definitions": "The equations use circle on the pair of left-triangle values, the star/circle interchange, the nested right-triangle identity twisted by star, and the left-triangle/right-triangle compatibility.",
+      "dependencies": "Uses pure equational predicates on the carrier and the definition printed directly before Proposition 9.6.",
+      "hypotheses": "Four arbitrary total binary operations on the same carrier satisfy the four displayed identities.",
+      "nonvacuity": "Take star and both triangle operations to be left projections and circle to be Boolean conjunction. The four equations reduce to two instances of x ∧ y = x ∧ y and two of x = x.",
+      "quantifiers": "Every x, y, z, and w occurring in an equation ranges over the carrier, independently.",
+      "scope_and_credit": "Bardakov, Chuzhinov, Emel’yanenkov, Ivanov, Kozlovskaya and Leshkov, arXiv:2206.08906v1, §9.2, p. 38, defines first tetrahedral 4-groupoids.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The comparison allows z to equal either input and any operation coincidences.",
+      "clause": "reduced-identities",
+      "conclusion": "Their conjunction is exactly IsReducedT1Groupoid.",
+      "definitions": "The first equation replaces the left triangle by circle in the corresponding input pattern. The second is right self-distributivity of star. The third is the same interchange equation as in the input predicate.",
+      "dependencies": "Uses the equations printed immediately before Proposition 9.8.",
+      "hypotheses": "Star and circle remain total binary operations on the original carrier.",
+      "nonvacuity": "Both operations may be left projections, in which case all equations hold. For circle as conjunction, the first equation fails at true, true, false.",
+      "quantifiers": "The three conjuncts quantify respectively over all triples, triples and quadruples of carrier elements.",
+      "scope_and_credit": "Bardakov, Chuzhinov, Emel’yanenkov, Ivanov, Kozlovskaya and Leshkov, arXiv:2206.08906v1, §9.2, p. 39, defines reduced first tetrahedral 4-groupoids.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The target places no finite-cardinality, nonemptiness or vector-space restrictions on the carrier. The Boolean counterexample also meets the stricter hypothesis star = rt in the preceding remark.",
+      "clause": "universal-reduct",
+      "conclusion": "Every such reduct satisfies IsReducedT1Groupoid. A concrete failure refutes this assertion and answers the paper’s existence question.",
+      "definitions": "The reduct is obtained by dropping lt and rt from the signature while retaining X, star and circ.",
+      "dependencies": "The two frozen Lean predicates match the paper’s definitions. The subsequent upstream Lean result proves the exact negation.",
+      "hypotheses": "The sole structural premise is IsT1Groupoid for the original operations.",
+      "nonvacuity": "The explicit two-element T1-groupoid falsifies the first reduced equation and therefore the main implication.",
+      "quantifiers": "The outer forall ranges over the carrier and all four operations, and each identity uses universal quantification of its arguments.",
+      "scope_and_credit": "Bardakov, Chuzhinov, Emel’yanenkov, Ivanov, Kozlovskaya and Leshkov, arXiv:2206.08906v1, §9.2, p. 40, poses the reduct question after Example 9.9. The fixed TrureTuring result supplies the counterexample.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "1b2372a6ccc5fc9de7c089cf4dcc6ff6da815032c751703a9814be55b9da49d2",
+  "repository": "lean4human/L4H-20261209-023351-142E-TetrahedralGroupoidReduct",
+  "reviewer_operation": "site-review-0tOjkTZ05Wszvtt3T7pgRihZdGuBziDkspM7w8cyPtc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Pages 38–40 of the fixed arXiv preprint give the four hypotheses, the three reduced equations and the explicit reduct question. The three anchors cover exactly those data. Both translations retain star and circle on the same carrier and ask universal preservation. The source asks for failure of that preservation, which is witnessed on Bool. Propositions 9.6 and 9.8 establish elementary-solution constructions separately. Example 9.9 illustrates a reduced structure. The six preprint authors receive credit for the question and TrureTuring for the later checked counterexample.",
+  "source_digest": "143c6b20e643ee460beb8d75cc03dd9e6f4a5e4d95ea62920d07ddab18b0284f",
+  "target_id": "proposition"
+}

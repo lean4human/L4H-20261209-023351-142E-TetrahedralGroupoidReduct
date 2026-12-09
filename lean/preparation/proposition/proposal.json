@@ -1,0 +1,92 @@
+{
+  "clauses": [
+    {
+      "excerpt": "x\\circ y &= (x\\triangleleft z)\\circ(y\\triangleleft z),\\\\\n(x\\circ y)*(z\\circ w) &= (x*z)\\circ(y*w),\\\\\n(x\\triangleright y)\\triangleright z &= (x\\triangleright z)\\triangleright(y*z),\\\\\n(x*y)\\triangleleft z &= x\\triangleright(y\\circ z).",
+      "id": "four-operation-identities",
+      "lean_fragment": "def BardakovT1Reduct.IsT1Groupoid {X : Type} (star circ lt rt : X → X → X) : Prop :=\n  (∀ x y z, circ x y = circ (lt x z) (lt y z)) ∧\n  (∀ x y z w, star (circ x y) (circ z w) = circ (star x z) (star y w)) ∧\n  (∀ x y z, rt (rt x y) z = rt (rt x z) (star y z)) ∧\n  (∀ x y z, lt (star x y) z = rt x (circ y z))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "x\\circ y &= (x\\circ z)\\circ(y\\circ z),\\\\\n(x*y)*z &= (x*z)*(y*z),\\\\\n(x\\circ y)*(z\\circ w) &= (x*z)\\circ(y*w).",
+      "id": "reduced-identities",
+      "lean_fragment": "def BardakovT1Reduct.IsReducedT1Groupoid {X : Type} (star circ : X → X → X) : Prop :=\n  (∀ x y z, circ x y = circ (circ x z) (circ y z)) ∧\n  (∀ x y z, star (star x y) z = star (star x z) (star y z)) ∧\n  (∀ x y z w, star (circ x y) (circ z w) = circ (star x z) (star y w))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does every first tetrahedral 4-groupoid $(X,*,\\circ,\\triangleleft,\\triangleright)$ become a reduced $T_1$-groupoid $(X,*,\\circ)$ when $\\triangleleft$ and $\\triangleright$ are forgotten?",
+      "id": "universal-reduct",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (X : Type) (star circ lt rt : X → X → X),\n    BardakovT1Reduct.IsT1Groupoid star circ lt rt → BardakovT1Reduct.IsReducedT1Groupoid star circ",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-bee91a81dd4f1da6fb5a3c8dffbd0befa5d6de78",
+  "reading": {
+    "en": {
+      "contribution": "The target states universal preservation of the two retained operations. On Bool, conjunction and three left projections satisfy all four input identities. The first reduced identity has sides true and false at x = y = true and z = false.",
+      "credit": "V. Bardakov, B. Chuzhinov, I. Emel’yanenkov, M. Ivanov, T. Kozlovskaya and V. Leshkov pose the question in the 17 June 2022 arXiv preprint. TrureTuring supplies the formal counterexample.",
+      "motivation": "Propositions 9.6 and 9.8 construct elementary type-1 solutions of the tetrahedron equation from structures with four and two operations. The question asks whether forgetting the two triangle operations preserves the reduced identities.",
+      "statement": "Does every first tetrahedral 4-groupoid $(X,*,\\circ,\\triangleleft,\\triangleright)$ become a reduced $T_1$-groupoid $(X,*,\\circ)$ when $\\triangleleft$ and $\\triangleright$ are forgotten?",
+      "title": "Reducts of First Tetrahedral 4-Groupoids"
+    },
+    "zh": {
+      "contribution": "Lean 目标断言保留的两个运算总满足约化恒等式。在布尔类型上，合取与三个左投影满足四条原结构恒等式。取 x = y = 真、z = 假，第一条约化恒等式左右分别为真和假。",
+      "credit": "V. Bardakov、B. Chuzhinov、I. Emel’yanenkov、M. Ivanov、T. Kozlovskaya 和 V. Leshkov 在 2022 年 6 月 17 日提交的 arXiv 预印本提出本题。TrureTuring 给出形式化反例。",
+      "motivation": "命题 9.6 和 9.8 分别从四运算和二运算结构构造四面体方程的第一类初等解。原问题询问忘掉两种三角运算是否保留约化恒等式。",
+      "statement": "任取第一类四面体 4-广群 $(X,*,\\circ,\\triangleleft,\\triangleright)$，忘掉 $\\triangleleft$ 和 $\\triangleright$ 后，所得 $(X,*,\\circ)$ 是否总是约化 $T_1$-广群？",
+      "title": "第一类四面体 4-广群的约化问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-023351-142E-TetrahedralGroupoidReduct",
+  "review_scope": {
+    "boundary_cases": "The equations are vacuous on an empty carrier and automatic on a singleton. The two-element witness is valid even with star equal to the right-triangle operation. The universal target includes infinite carriers and all choices of four operations.",
+    "correspondence": {
+      "conclusion": "The same carrier with its original star and circle satisfies all three reduced identities. The frozen target checks universal preservation, whose negation answers the existence question affirmatively.",
+      "correspondence": "The source, two translations and fixed Lean target use the same equations, variable order and operation nesting. The overlines on the four printed operation symbols are omitted consistently.",
+      "definitions": "The four input identities are immediately before Proposition 9.6 on p. 38. The three reduced identities are immediately before Proposition 9.8 on p. 39.",
+      "hypotheses": "A carrier X and four total binary operations on X satisfying the four T1 equations for every tuple of arguments.",
+      "reviewer": "site-review-0tOjkTZ05Wszvtt3T7pgRihZdGuBziDkspM7w8cyPtc",
+      "scope": "This is the complete reduct question in §9.2. In §9.3 the question after Proposition 9.10 concerns second tetrahedral 4-groupoids, and Question 9.12 concerns reconstruction of a ternary operation.",
+      "source_statement": "The unnumbered question after Example 9.9 on p. 40 of arXiv:2206.08906v1, §9.2, asks for a T1-groupoid for which forgetting the two triangle operations fails to yield a reduced T1-groupoid."
+    },
+    "dependencies": "The definitions require only types, functions and equality. The frozen file imports Mathlib.Data.Bool.Basic. The fixed TrureTuring declaration result proves the negation of a definitionally equal claim.",
+    "domains": "The carrier is a Lean Type and each operation is a total map X → X → X. The source allows arbitrary carriers under its displayed equations.",
+    "nonvacuity": "A one-element carrier with its unique operations satisfies all identities. On Bool, three left projections and Boolean conjunction satisfy the input equations and fail the first reduced identity.",
+    "preparer": "site-publication-bee91a81dd4f1da6fb5a3c8dffbd0befa5d6de78",
+    "reviewer": "site-review-0tOjkTZ05Wszvtt3T7pgRihZdGuBziDkspM7w8cyPtc",
+    "source_sha256": "143c6b20e643ee460beb8d75cc03dd9e6f4a5e4d95ea62920d07ddab18b0284f",
+    "target_digest": "a43c4bc0ecc88383bef2c49dd844e299d2af7fc36cf5f7452d8aa7274c7be5e1"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "V. Bardakov",
+      "B. Chuzinov",
+      "I. Emel’yanenkov",
+      "M. Ivanov",
+      "T. Kozlovskaya",
+      "V. Leshkov"
+    ],
+    "locator": "arXiv:2206.08906v1, §9.2 (“Elementary 1-solutions”), p. 40, unnumbered question in the paragraph after Example 9.9. The four-operation axioms are on p. 38, and the reduced axioms are on p. 39 before Proposition 9.8.",
+    "path": "README.md",
+    "prior_credit": "Bardakov, Chuzinov, Emel’yanenkov, Ivanov, Kozlovskaya and Leshkov pose the reduct question in the preprint. Propositions 9.6 and 9.8 show how each class separately yields elementary 1-solutions of the tetrahedron equation. TrureTuring’s fixed declaration TetrahedralGroupoidReductRefutation.result establishes the Boolean counterexample.",
+    "revision": "bee91a81dd4f1da6fb5a3c8dffbd0befa5d6de78",
+    "sha256": "143c6b20e643ee460beb8d75cc03dd9e6f4a5e4d95ea62920d07ddab18b0284f"
+  },
+  "source_digest": "143c6b20e643ee460beb8d75cc03dd9e6f4a5e4d95ea62920d07ddab18b0284f",
+  "sources": {
+    "README.md": {
+      "sha256": "143c6b20e643ee460beb8d75cc03dd9e6f4a5e4d95ea62920d07ddab18b0284f"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Bool.Basic\n\n/-- The four identities of a first tetrahedral 4-groupoid. -/\ndef BardakovT1Reduct.IsT1Groupoid {X : Type} (star circ lt rt : X → X → X) : Prop :=\n  (∀ x y z, circ x y = circ (lt x z) (lt y z)) ∧\n  (∀ x y z w, star (circ x y) (circ z w) = circ (star x z) (star y w)) ∧\n  (∀ x y z, rt (rt x y) z = rt (rt x z) (star y z)) ∧\n  (∀ x y z, lt (star x y) z = rt x (circ y z))\n\n/-- The three identities of a reduced first tetrahedral 4-groupoid. -/\ndef BardakovT1Reduct.IsReducedT1Groupoid {X : Type} (star circ : X → X → X) : Prop :=\n  (∀ x y z, circ x y = circ (circ x z) (circ y z)) ∧\n  (∀ x y z, star (star x y) z = star (star x z) (star y z)) ∧\n  (∀ x y z w, star (circ x y) (circ z w) = circ (star x z) (star y w))\n\n/-- Does forgetting the two triangle operations always yield a reduced T₁-groupoid? -/\ndef wishpool_target_prop : Prop :=\n  ∀ (X : Type) (star circ lt rt : X → X → X),\n    BardakovT1Reduct.IsT1Groupoid star circ lt rt → BardakovT1Reduct.IsReducedT1Groupoid star circ\n",
+    "state": "preparing",
+    "target_digest": "a43c4bc0ecc88383bef2c49dd844e299d2af7fc36cf5f7452d8aa7274c7be5e1"
+  },
+  "target_id": "proposition"
+}
