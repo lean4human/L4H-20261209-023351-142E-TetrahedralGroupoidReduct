@@ -24,6 +24,30 @@
           "value": "该问题检验忘掉两种运算后，结构是否仍满足用来构造四面体方程第一类初等解的约化恒等式。"
         }
       },
+      "review": {
+        "boundary_cases": "The equations are vacuous on an empty carrier and automatic on a singleton. The two-element witness is valid even with star equal to the right-triangle operation. The universal target includes infinite carriers and all choices of four operations.",
+        "correspondence": {
+          "conclusion": "The same carrier with its original star and circle satisfies all three reduced identities. The frozen target checks universal preservation, whose negation answers the existence question affirmatively.",
+          "correspondence": "The source, two translations and fixed Lean target use the same equations, variable order and operation nesting. The overlines on the four printed operation symbols are omitted consistently.",
+          "definitions": "The four input identities are immediately before Proposition 9.6 on p. 38. The three reduced identities are immediately before Proposition 9.8 on p. 39.",
+          "hypotheses": "A carrier X and four total binary operations on X satisfying the four T1 equations for every tuple of arguments.",
+          "reviewer": "site-review-0tOjkTZ05Wszvtt3T7pgRihZdGuBziDkspM7w8cyPtc",
+          "scope": "This is the complete reduct question in §9.2. In §9.3 the question after Proposition 9.10 concerns second tetrahedral 4-groupoids, and Question 9.12 concerns reconstruction of a ternary operation.",
+          "source_statement": "The unnumbered question after Example 9.9 on p. 40 of arXiv:2206.08906v1, §9.2, asks for a T1-groupoid for which forgetting the two triangle operations fails to yield a reduced T1-groupoid."
+        },
+        "dependencies": "The definitions require only types, functions and equality. The frozen file imports Mathlib.Data.Bool.Basic. The fixed TrureTuring declaration result proves the negation of a definitionally equal claim.",
+        "domains": "The carrier is a Lean Type and each operation is a total map X → X → X. The source allows arbitrary carriers under its displayed equations.",
+        "evidence": {
+          "audit_sha256": "f80dcb2c509674e72fb22897a5834e3ea9beac69e1a16931717cbdbc94a94eac",
+          "owner_pull_request": 1,
+          "proposal_sha256": "1b2372a6ccc5fc9de7c089cf4dcc6ff6da815032c751703a9814be55b9da49d2"
+        },
+        "nonvacuity": "A one-element carrier with its unique operations satisfies all identities. On Bool, three left projections and Boolean conjunction satisfy the input equations and fail the first reduced identity.",
+        "preparer": "site-publication-bee91a81dd4f1da6fb5a3c8dffbd0befa5d6de78",
+        "reviewer": "site-review-0tOjkTZ05Wszvtt3T7pgRihZdGuBziDkspM7w8cyPtc",
+        "source_sha256": "143c6b20e643ee460beb8d75cc03dd9e6f4a5e4d95ea62920d07ddab18b0284f",
+        "target_digest": "a43c4bc0ecc88383bef2c49dd844e299d2af7fc36cf5f7452d8aa7274c7be5e1"
+      },
       "source": {
         "authors": [
           "V. Bardakov",
@@ -39,7 +63,7 @@
         "revision": "bee91a81dd4f1da6fb5a3c8dffbd0befa5d6de78",
         "sha256": "143c6b20e643ee460beb8d75cc03dd9e6f4a5e4d95ea62920d07ddab18b0284f"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "a43c4bc0ecc88383bef2c49dd844e299d2af7fc36cf5f7452d8aa7274c7be5e1"
     }
   }
