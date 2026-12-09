@@ -9,5 +9,38 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-023351-142E-TetrahedralGroupoidReduct",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Does every first tetrahedral 4-groupoid $(X,*,\\circ,\\triangleleft,\\triangleright)$ become a reduced $T_1$-groupoid $(X,*,\\circ)$ when $\\triangleleft$ and $\\triangleright$ are forgotten?",
+          "title": "Reducts of First Tetrahedral 4-Groupoids",
+          "value": "The question asks whether forgetting two operations preserves the identities of the reduced structure used to construct elementary 1-solutions of the tetrahedron equation."
+        },
+        "zh": {
+          "statement": "任取第一类四面体 4-广群 $(X,*,\\circ,\\triangleleft,\\triangleright)$，忘掉 $\\triangleleft$ 和 $\\triangleright$ 后，所得 $(X,*,\\circ)$ 是否总是约化 $T_1$-广群？",
+          "title": "第一类四面体 4-广群的约化问题",
+          "value": "该问题检验忘掉两种运算后，结构是否仍满足用来构造四面体方程第一类初等解的约化恒等式。"
+        }
+      },
+      "source": {
+        "authors": [
+          "V. Bardakov",
+          "B. Chuzinov",
+          "I. Emel’yanenkov",
+          "M. Ivanov",
+          "T. Kozlovskaya",
+          "V. Leshkov"
+        ],
+        "locator": "arXiv:2206.08906v1, §9.2 (“Elementary 1-solutions”), p. 40, unnumbered question in the paragraph after Example 9.9. The four-operation axioms are on p. 38, and the reduced axioms are on p. 39 before Proposition 9.8.",
+        "path": "README.md",
+        "prior_credit": "Bardakov, Chuzinov, Emel’yanenkov, Ivanov, Kozlovskaya and Leshkov pose the reduct question in the preprint. Propositions 9.6 and 9.8 show how each class separately yields elementary 1-solutions of the tetrahedron equation. TrureTuring’s fixed declaration TetrahedralGroupoidReductRefutation.result establishes the Boolean counterexample.",
+        "revision": "bee91a81dd4f1da6fb5a3c8dffbd0befa5d6de78",
+        "sha256": "143c6b20e643ee460beb8d75cc03dd9e6f4a5e4d95ea62920d07ddab18b0284f"
+      },
+      "state": "preparing",
+      "target_digest": "a43c4bc0ecc88383bef2c49dd844e299d2af7fc36cf5f7452d8aa7274c7be5e1"
+    }
+  }
 }
